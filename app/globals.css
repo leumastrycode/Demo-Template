@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* Aktifkan varian `dark:` berbasis class (bukan preferensi sistem) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   DESIGN TOKENS — ganti warna di sini saja untuk rebrand.
+   Semua komponen memakai variabel ini, bukan warna literal.
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  --background: #faf7f2; /* latar utama (warm off-white) */
+  --foreground: #1f1a17; /* teks utama */
+  --surface: #ffffff; /* kartu / panel */
+  --surface-2: #f3ede4; /* panel sekunder */
+  --muted: #6f6459; /* teks sekunder */
+  --border: #e7ded1; /* garis / border */
+  --accent: #c2410c; /* warna aksen kuat */
+  --accent-hover: #9a3412; /* aksen saat hover */
+  --accent-soft: #fff1e7; /* latar lembut bernuansa aksen */
+  --accent-contrast: #ffffff; /* teks di atas aksen */
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #14100d;
+  --foreground: #f3ede4;
+  --surface: #1c1714;
+  --surface-2: #241d19;
+  --muted: #a89b8d;
+  --border: #2e2621;
+  --accent: #f97316;
+  --accent-hover: #fb923c;
+  --accent-soft: #2b1a10;
+  --accent-contrast: #1a1206;
+}
+
+/* Hubungkan token ke utility Tailwind v4 (bg-*, text-*, border-*, dll.) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+
+  /* Font dari next/font (didefinisikan di app/layout.tsx) */
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* kompensasi header sticky */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Fokus keyboard global �?" kontras di light & dark */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Ikon tema: tampilkan sesuai tema aktif tanpa perlu state (tanpa flicker) */
+.theme-icon-moon {
+  display: none;
+}
+.dark .theme-icon-moon {
+  display: block;
+}
+.dark .theme-icon-sun {
+  display: none;
+}
+
+/* Hormati preferensi reduced-motion: semua transisi jadi nyaris instan */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
